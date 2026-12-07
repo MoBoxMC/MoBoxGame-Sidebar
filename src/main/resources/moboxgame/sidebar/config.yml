@@ -1,0 +1,140 @@
+# MoBoxGame-Sidebar 主配置模板
+# 本文件首次启动时释放到 plugins/MoBoxGame-Sidebar/config.yml。
+# 后续启动只读取，不覆盖已有文件，因此可以放心补充注释和自定义配置项。
+# YAML 键统一使用小写短横线命名。
+
+# 配置结构版本号，当前为 1。
+# 配置版本高于插件支持的版本时，插件会拒绝启动，避免旧代码误读新配置。
+config-version: 1
+
+# 消息文件，相对于插件数据目录。
+# 修改文件名后需要重载插件或重启服务器。
+messages:
+  file: "messages.yml"
+
+# 侧边栏显示设置。
+# 同一服务器内每个玩家使用独立计分板，互不影响。
+sidebar:
+  # 玩家首次进入服务器时是否默认显示侧边栏。
+  # 玩家仍可使用 /sidebar toggle 单独关闭或开启。
+  default-enabled: true
+
+  # 自动刷新周期，单位为 tick。
+  # 20 tick 等于 1 秒，默认 20 tick。
+  update-interval-ticks: 20
+
+  # 单行最多显示的可见字符数，范围 1-32，默认 32。
+  # 颜色代码不计入可见字符，但 1.8 的 Team 前缀与后缀各自最多 16 个字符，
+  # 颜色代码较多时会自动缩短该行，以保证显示稳定且不闪烁。
+  max-line-length: 32
+
+  # 标题最多显示的可见字符数，范围 1-32，默认 32。
+  max-title-length: 32
+
+  # 空行占位内容。
+  # 配置中的空字符串会替换为该值；默认一个空格。
+  blank-line: " "
+
+  # 全局默认标题。
+  title: "&b&lMoBoxGame"
+
+  # 全局默认内容，最多显示 15 行。
+  # 支持 & 颜色代码和下方占位符。
+  lines:
+    - "&7玩家: &f{player}"
+    - "&7世界: &f{world}"
+    - "&7服务器: &f{server}"
+    - "&7在线: &f{online}&7/&f{max_players}"
+    - "&7延迟: &f{ping}ms"
+    - "&7点券: &f{points}"
+    - "&7等级: &f{level}"
+    - "&7会员: &f{vip}"
+    - "&7到期: &f{vip_expiry}"
+    - "&8{date} &7{time}"
+
+# 世界或服务器专用覆盖。
+# 覆盖节点可以只写 title，也可以只写 lines，未写的字段沿用全局默认值。
+# 优先顺序：服务器覆盖 > 世界覆盖 > 全局默认。
+overrides:
+  # 按世界文件夹名称覆盖，例如 world、world_nether、lobby。
+  worlds: {}
+
+  # 按 MoBoxGame-Lib 的 server-id 覆盖，例如 lobby-01、hunter-01。
+  servers: {}
+
+  # 示例：
+  # worlds:
+  #   world_nether:
+  #     title: "&c&l下界"
+  #     lines:
+  #       - "&7玩家: &f{player}"
+  #       - "&7世界: &f{world}"
+  #       - ""
+  #       - "&7在线: &f{online}&7/&f{max_players}"
+  # servers:
+  #   lobby-01:
+  #     title: "&b&l大厅"
+  #     lines:
+  #       - "&7玩家: &f{player}"
+  #       - "&7服务器: &f{server}"
+  #       - "&7点券: &f{points}"
+  #       - "&7等级: &f{level}"
+  #       - "&7会员: &f{vip}"
+
+# 时间与数字格式。
+format:
+  # 时区，例如 Asia/Shanghai、UTC。
+  time-zone: "Asia/Shanghai"
+
+  # {time} 的时间格式。
+  time: "HH:mm:ss"
+
+  # {date} 的日期格式。
+  date: "yyyy-MM-dd"
+
+  # {vip_expiry} 的到期时间格式。
+  vip-expiry: "yyyy-MM-dd HH:mm"
+
+  # Points API 返回数值时的显示格式，遵循 DecimalFormat 语法。
+  points: "#,##0"
+
+# 内置占位符的附加设置。
+placeholders:
+  # 无法读取当前玩家延迟时显示的文本。
+  ping-unavailable: "-"
+
+# 可选插件接入。
+# 任意可选插件缺失或读取失败都不会导致 Sidebar 启动失败。
+# missing-value 表示服务未安装，unavailable-value 表示服务已安装但读取失败。
+integrations:
+  # 点券接入。
+  # 优先读取 MoBoxGame-Points API，其次读取 PlaceholderAPI 变量
+  # %moboxgame_points_formatted% 与 %moboxgame_points%。
+  points:
+    enabled: true
+    use-formatted-placeholder: true
+    refresh-interval-seconds: 15
+    missing-value: "&c不可用"
+    unavailable-value: "&c不可用"
+
+  # 等级接入，读取 MoBoxGame-Level API。
+  level:
+    enabled: true
+    refresh-interval-seconds: 30
+    missing-value: "0"
+    unavailable-value: "&c不可用"
+
+  # VIP 接入，读取 MoBoxGame-VIP API。
+  vip:
+    enabled: true
+    refresh-interval-seconds: 15
+    missing-value: "&7普通玩家"
+    expiry-missing-value: "-"
+    unavailable-value: "&c不可用"
+    # VIP 等级定义未提供显示名称时的回退格式。
+    level-format: "VIP {level}"
+
+  # 是否允许解析 PlaceholderAPI 的 %placeholder% 变量。
+  # 未安装 PlaceholderAPI 时，变量会原样保留，不会影响插件启动。
+  placeholder-api:
+    enabled: true

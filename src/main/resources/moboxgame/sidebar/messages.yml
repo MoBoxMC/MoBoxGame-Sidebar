@@ -1,0 +1,44 @@
+# MoBoxGame-Sidebar 默认消息模板
+# 支持 & 颜色代码和 {name} 命名占位符。
+# 本文件首次启动时释放，后续不会覆盖已有文件。
+
+# 统一消息前缀。
+prefix: "&b[MoBoxGame] &r"
+
+# 通用消息。
+general:
+  no-permission: "&c你没有执行这个操作的权限"
+  player-only: "&c这个命令只能由玩家执行"
+  unknown-command: "&c未知命令，请使用 /{command} help 查看帮助"
+  internal-error: "&c发生内部错误，请联系管理员"
+
+# 命令帮助。
+command:
+  help-header: "&b[MoBoxGame] &r&7Sidebar 命令"
+  help-toggle: "&e/sidebar toggle &7- 开启或关闭自己的侧边栏"
+  help-admin-reload: "&e/sidebar reload &7- 重载配置与消息"
+  help-admin-status: "&e/sidebar status &7- 查看运行状态"
+  toggle-on: "&a侧边栏已开启"
+  toggle-off: "&e侧边栏已关闭"
+
+# 管理命令。
+admin:
+  reload-success: "&aSidebar 配置与消息已重新加载"
+  reload-failed: "&cSidebar 配置重载失败，请检查控制台日志"
+  status:
+    - "&b[MoBoxGame] &r&7Sidebar 状态"
+    - "&7服务器：&f{server}"
+    - "&7刷新周期：&f{interval} tick"
+    - "&7显示玩家：&f{enabled}&7/&f{online}"
+    - "&7生效标题：&f{title}"
+    - "&7Points：&f{points}"
+    - "&7Level：&f{level}"
+    - "&7VIP：&f{vip}"
+    - "&7PlaceholderAPI：&f{papi}"
+
+# 可选服务状态。
+integration:
+  connected: "&a已连接"
+  missing: "&7未安装"
+  unavailable: "&c不可用"
+  disabled: "&7已关闭"

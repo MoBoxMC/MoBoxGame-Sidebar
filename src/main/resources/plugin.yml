@@ -1,0 +1,31 @@
+name: MoBoxGame-Sidebar
+main: org.moboxmc.MoBoxGame.Sidebar.MoBoxGameSidebar
+version: 0.1.0
+author: MoBoxMC
+description: MoBoxGame Spigot 通用侧边栏插件
+website: https://github.com/MoBoxMC/MoBoxGame-Sidebar
+load: POSTWORLD
+depend: [MoBoxGame-Lib]
+softdepend: [MoBoxGame-Points, MoBoxGame-Level, MoBoxGame-VIP, PlaceholderAPI]
+
+commands:
+  sidebar:
+    description: 切换或管理玩家侧边栏
+    usage: /sidebar <toggle|reload|status>
+
+permissions:
+  moboxgame.sidebar.use:
+    description: 允许玩家切换自己的侧边栏
+    default: true
+  moboxgame.sidebar.admin:
+    description: 允许使用侧边栏全部管理命令
+    default: op
+    children:
+      moboxgame.sidebar.admin.reload: true
+      moboxgame.sidebar.admin.status: true
+  moboxgame.sidebar.admin.reload:
+    description: 允许重载侧边栏配置与消息
+    default: op
+  moboxgame.sidebar.admin.status:
+    description: 允许查看侧边栏运行状态
+    default: op
