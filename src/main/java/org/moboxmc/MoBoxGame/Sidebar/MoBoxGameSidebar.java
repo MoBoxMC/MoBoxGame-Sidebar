@@ -18,8 +18,8 @@ import java.util.logging.Level;
  * MoBoxGame-Sidebar Spigot 插件入口。
  */
 public final class MoBoxGameSidebar extends JavaPlugin {
-    private static final String CONFIG_RESOURCE = "moboxgame/sidebar/config.yml";
-    private static final String MESSAGES_RESOURCE = "moboxgame/sidebar/messages.yml";
+    static final String CONFIG_RESOURCE = "moboxgame/sidebar/config.yml";
+    static final String MESSAGES_RESOURCE = "moboxgame/sidebar/messages.yml";
 
     private YamlConfigService configService;
     private LibApi lib;
@@ -30,7 +30,7 @@ public final class MoBoxGameSidebar extends JavaPlugin {
     public void onEnable() {
         try {
             configService = new YamlConfigService(getDataFolder().toPath(),
-                    CONFIG_RESOURCE,MESSAGES_RESOURCE);
+                    CONFIG_RESOURCE,MESSAGES_RESOURCE,getClass());
             lib = getServer().getServicesManager().load(LibApi.class);
             if (lib == null || !lib.isStarted()) {
                 throw new IllegalStateException("MoBoxGame-Lib 共享插件未提供已启动的 LibApi");

@@ -180,8 +180,8 @@ API 返回的数值会按 `format.points` 格式化。
 
 - 服务端 API 基线：Spigot 1.8.8。
 - 编译与运行基线：Java 8。
-- 大厅服、1.8.8 游戏服可直接使用。
-- 1.16.1 及更新版本后端可安装，但升级前应在对应服务端完成回归测试。
+- 大厅服、1.8.8 游戏服可使用；Paper 1.8.8 与 Paper 26.3 已完成全新数据目录首次启动验证。
+- 1.16.1 及其他更新版本后端可安装，升级前建议在对应服务端完成回归测试。
 - 客户端版本由服务端和 ViaVersion、ViaBackwards 决定，Sidebar 不限制客户端版本。
 - 可选安装 MoBoxGame-Points、MoBoxGame-Level、MoBoxGame-VIP、PlaceholderAPI。
 - 不需要 MySQL，不使用 Redis。
